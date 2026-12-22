@@ -1,0 +1,14 @@
+{{define "content"}}{{$p := .D}}
+<div class="page-head"><h1>Pack <span class="serial">{{$p.Serial}}</span> {{badge $p.StatusKind $p.StatusText}}</h1><div class="actions"><a class="button ghost" href="/packs/{{$p.ID}}/code.png">Download code</a></div></div>
+<section class="card"><div class="label"><img src="/packs/{{$p.ID}}/code.svg" alt="Data Matrix code of this pack" width="170" height="170">
+<div><p><strong>{{$p.Product.Label}}</strong></p><p>PC: {{$p.Product.GTIN}}</p><p>SN: <span class="serial">{{$p.Serial}}</span></p><p>LOT: {{$p.Batch.Lot}}</p><p>EXP: {{date $p.Batch.Expiry}}</p>{{if $p.Product.National}}<p>NN: {{$p.Product.National}}</p>{{end}}</div></div>
+<p class="hint break">{{$p.Readable}}</p></section>
+<section class="card"><dl class="facts"><dt>Batch</dt><dd><a href="/batches/{{$p.BatchID}}">{{$p.Batch.Lot}}</a> {{badge $p.Batch.StatusKind $p.Batch.StatusText}}</dd>
+<dt>Code order</dt><dd><a href="/orders/{{$p.OrderID}}">{{$p.OrderID}}</a>{{if $p.Order.Sent}}, given to {{$p.Order.SentTo}}{{else}}, not given to a printer{{end}}</dd>
+{{if $p.Case.ID}}<dt>Case</dt><dd><a class="serial" href="/containers/{{$p.Case.ID}}">{{$p.Case.SSCC}}</a></dd>{{end}}
+{{if $p.Pallet.ID}}<dt>Pallet</dt><dd><a class="serial" href="/containers/{{$p.Pallet.ID}}">{{$p.Pallet.SSCC}}</a></dd>{{end}}</dl></section>
+<h2>Life of the pack</h2>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>What happened</th><th>By</th><th>Details</th></tr></thead><tbody>
+<tr><td>{{datetime $p.CreatedAt}}</td><td>Code issued</td><td>{{$p.Order.By}}</td><td>Code order {{$p.OrderID}}</td></tr>
+{{range $p.Events}}<tr><td>{{datetime .At}}</td><td>{{.Text}}</td><td>{{.By}}</td><td>{{if .Container.ID}}{{if eq .Container.Level "case"}}Case{{else}}Pallet{{end}} <a class="serial" href="/containers/{{.ContainerID}}">{{.Container.SSCC}}</a> {{end}}{{if .Shipment.ID}}<a href="/shipments/{{.ShipmentID}}">{{.Shipment.Reference}}</a> to {{.Partner.Name}}{{else}}{{.Note}}{{end}}</td></tr>{{end}}</tbody></table></div>
+{{end}}

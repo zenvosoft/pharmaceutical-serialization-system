@@ -1,0 +1,10 @@
+{{define "content"}}{{$b := .D.Batch}}
+<section class="card"><h1>Receive serial numbers for batch {{$b.Lot}}</h1>
+<p>Use this when the owner of the licence or an authority gives you the serial numbers for {{$b.Product.Label}}. Otherwise let the program issue random ones.</p>
+<form method="post" action="/batches/{{$b.ID}}/receive" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}
+{{input .D.F "source" "Numbers supplied by" "text" "required" "maxlength=80"}}
+{{input .D.F "file" "Text file, one serial number per line, no heading" "file" "accept=.txt,.csv,text/plain,text/csv"}}
+{{textarea .D.F "codes" "Or paste the serial numbers here, one per line"}}
+<p class="hint">Only the serial numbers, not the whole codes: capital letters, digits and . / _ - , at most 20 characters. A number that this product has already used is refused, and then nothing is stored.</p>
+<div class="actions"><button type="submit">Receive</button><a class="button ghost" href="/batches/{{$b.ID}}">Cancel</a></div></form></section>
+{{end}}

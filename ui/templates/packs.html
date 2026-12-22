@@ -1,0 +1,9 @@
+{{define "content"}}
+<div class="page-head"><h1>Packs</h1></div>
+<form class="filters" method="get" action="/packs">{{if .D.F.Get "batch"}}<input type="hidden" name="batch" value="{{.D.F.Get "batch"}}">{{end}}{{input .D.F "q" "Serial number or whole code" "search"}}{{choose .D.F "state" "State" .D.States}}<button type="submit">Show</button><a class="button ghost" href="/packs">Clear</a></form>
+<p>Packs and codes: {{.D.Pager.Total}}</p>
+<div class="table-wrap"><table><thead><tr><th>Serial number</th><th>State</th><th>Lot</th><th>Product</th><th>Expiry</th><th>Last change</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a class="serial" href="/packs/{{.ID}}">{{.Serial}}</a></td><td>{{badge .StatusKind .StatusText}}</td><td><a href="/batches/{{.BatchID}}">{{.Batch.Lot}}</a></td><td>{{.Product.Label}}</td><td class="day">{{date .Batch.Expiry}}</td><td class="day">{{datetime .UpdatedAt}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No packs found.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

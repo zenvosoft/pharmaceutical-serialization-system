@@ -1,0 +1,12 @@
+{{define "content"}}
+<section class="card form-card"><h1>{{.D.Title}}</h1>
+<form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">
+{{range .D.Fields}}{{if eq .Kind "choose"}}{{choose $.D.F .Name .Label .Options .A}}
+{{else if eq .Kind "checkbox"}}<div class="field check-field">{{checkbox $.D.F .Name .Label}}</div>
+{{else}}{{input $.D.F .Name .Label .Kind .A .B .C}}
+{{end}}{{end}}</div>
+{{if .D.Hint}}<p class="hint">{{.D.Hint}}</p>{{end}}
+<div class="actions"><button type="submit">{{or .D.Submit "Save"}}</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div>
+</form></section>
+{{end}}

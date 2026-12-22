@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Scan packs</h1>
+{{with .D.Last}}<div class="result yes" role="status"><strong>{{$.D.Text}}</strong>{{.Product.Label}}, lot {{.Batch.Lot}}, <a class="serial" href="/packs/{{.ID}}">{{.Serial}}</a></div>{{end}}
+<section class="card form-card"><form method="post" action="/scan">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{choose .D.F "kind" "What happens to the pack" .D.Kinds "required"}}{{input .D.F "reason" "Reason, except for good and rejected packs" "text" "maxlength=300"}}</div>
+<div class="scan-field">{{input .D.F "code" "Code" "text" "required" "autofocus" "autocomplete=off" "maxlength=200"}}</div>
+<button type="submit">Record</button></form>
+<p class="hint">Step and reason stay chosen for the next pack. Destroyed, missing and back in stock are for the serialization manager. A pack in a case must be taken out first.</p></section>
+{{end}}

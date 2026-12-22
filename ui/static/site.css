@@ -1,0 +1,45 @@
+.history{margin:0;padding-left:1.1rem}
+.filters .field,.filters .check{margin:0}
+.filters .check{padding-bottom:.55rem}
+.field.grow{flex:1;min-width:220px}
+.form-card{max-width:900px}
+.check-field{justify-content:end}
+.check-field .check{margin:0 0 .5rem}
+.form-end{margin-top:1rem}
+.counter input{font-size:1.1rem}
+.warn-note{background:var(--warn-bg);color:var(--warn)}
+.total{font-size:1.4rem}
+.scroll{overflow-x:auto}
+.second{margin-top:1rem}
+tr.void td{color:var(--muted);text-decoration:line-through}
+tr.void td:first-child{text-decoration:none}
+tfoot th{color:var(--text);font-size:1rem}
+.row-actions a{display:inline-block;margin-bottom:.35rem}
+button.small{font-size:.85rem;padding:.2rem .6rem}
+.sample{background:#eef1f4;border-radius:6px;padding:.75rem;overflow-x:auto}
+.stages{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.5rem;margin:0 0 1rem;padding:0}
+.stages li{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--line);border-radius:8px;padding:.75rem 1rem}
+.stages li.done{border-top-color:var(--accent)}
+.stages strong{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.stages span{color:var(--muted);font-size:.9rem}
+.print-only{display:none}
+@media print{
+.no-print{display:none!important}
+.print-only{display:block}
+.signature{margin-top:3rem}
+a{color:inherit;text-decoration:none}
+}
+td:first-child,td.day{white-space:nowrap}
+.serial{font-family:Consolas,Menlo,monospace;letter-spacing:.03em}
+.label{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap}
+.label img{width:170px;height:170px;border:1px solid var(--line);background:#fff}
+.label p{margin:.15rem 0}
+.scan-field input{font-size:1.3rem;padding:.75rem}
+.result{border-radius:8px;padding:1rem 1.25rem;margin:0 0 1rem}
+.result strong{font-size:1.5rem;display:block}
+.result.yes{background:var(--good-bg);color:var(--good)}
+.result.no{background:var(--bad-bg);color:var(--bad)}
+.result a{color:inherit}
+.break{overflow-wrap:anywhere}
+textarea[name=codes]{min-height:11rem;font-family:Consolas,Menlo,monospace}
+td.break{min-width:15rem}

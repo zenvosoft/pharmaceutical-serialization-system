@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Partners</h1><div class="actions">{{if can $ "supervisor"}}<a class="button" href="/partners/new">Add partner</a>{{end}}</div></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Location number</th><th>Address</th><th>State</th><th></th></tr></thead>
+<tbody>{{range .D}}<tr><td><a href="/shipments?q={{.Name}}">{{.Name}}</a></td><td>{{.GLN}}</td><td>{{.Address}}</td><td>{{if .Active}}{{badge "good" "In use"}}{{else}}{{badge "muted" "Not in use"}}{{end}}</td><td>{{if can $ "supervisor"}}<a href="/partners/{{.ID}}/edit">Edit</a>{{end}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">No partner has been added.</td></tr>{{end}}</tbody></table></div>
+{{end}}

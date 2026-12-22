@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Cases and pallets</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/containers/new">Pack a case</a><a class="button ghost" href="/containers/new?level=pallet">Pack a pallet</a>{{end}}</div></div>
+<form class="filters" method="get" action="/containers">{{input .D.F "q" "Number, lot or product" "search"}}{{choose .D.F "level" "Kind" .D.Levels}}{{choose .D.F "status" "State" .D.States}}<button type="submit">Show</button><a class="button ghost" href="/containers">Clear</a></form>
+{{template "unittable" .D.Rows}}
+{{pager .D.Pager}}
+{{end}}

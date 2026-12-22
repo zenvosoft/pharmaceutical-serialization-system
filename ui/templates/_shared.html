@@ -1,0 +1,28 @@
+{{define "history"}}
+<section class="card no-print">
+  <h2>History</h2>
+  {{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>
+  {{else}}<p class="empty">Nothing recorded yet.</p>{{end}}
+</section>
+{{end}}
+
+{{define "batchtable"}}
+<div class="table-wrap"><table>
+<thead><tr><th>Lot</th><th>State</th><th>Product</th><th>Expiry</th><th class="num">Codes</th><th class="num">Good</th><th class="num">Rejected</th><th class="num">Not accounted for</th><th class="num">Yield</th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/batches/{{.ID}}">{{.Lot}}</a></td><td>{{badge .StatusKind .StatusText}}</td><td>{{.Product.Label}}</td><td class="day">{{date .Expiry}}{{if .Expired}} {{badge "bad" "expired"}}{{end}}</td><td class="num">{{.Counts.Issued}}</td><td class="num">{{.Counts.Good}}</td><td class="num">{{index .Counts "rejected"}}</td><td class="num">{{.Counts.Open}}</td><td class="num">{{if .Counts.Yield}}{{pct .Counts.Yield}}{{end}}</td></tr>
+{{else}}<tr><td colspan="9" class="empty">No batches found.</td></tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{define "unittable"}}
+<div class="table-wrap"><table>
+<thead><tr><th>Number (SSCC)</th><th>Kind</th><th>State</th><th>Lot</th><th>Product</th><th class="num">Cases</th><th class="num">Packs</th><th>Packed</th></tr></thead>
+<tbody>{{range .}}<tr{{if .Unpacked}} class="void"{{end}}><td><a class="serial" href="/containers/{{.ID}}">{{.SSCC}}</a></td><td>{{if eq .Level "case"}}Case{{if .Partial}} {{badge "warn" "partial"}}{{end}}{{else}}Pallet{{end}}</td><td>{{badge .StatusKind .StatusText}}</td><td>{{.Batch.Lot}}</td><td>{{.Product.Label}}</td><td class="num">{{if eq .Level "pallet"}}{{.Cases}}{{end}}</td><td class="num">{{.Packs}}</td><td class="day">{{datetime .CreatedAt}}</td></tr>
+{{else}}<tr><td colspan="8" class="empty">No cases or pallets found.</td></tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{define "shipmenttable"}}
+<div class="table-wrap"><table>
+<thead><tr><th>Delivery note</th><th>State</th><th>To</th><th class="num">Units</th><th class="num">Packs</th><th>Shipped</th></tr></thead>
+<tbody>{{range .}}<tr{{if eq .Status "cancelled"}} class="void"{{end}}><td><a href="/shipments/{{.ID}}">{{.Reference}}</a></td><td>{{badge .StatusKind .StatusText}}</td><td>{{.Partner.Name}}</td><td class="num">{{.Units}}</td><td class="num">{{.Packs}}</td><td class="day">{{if eq .Status "shipped"}}{{datetime .ShippedAt}}{{end}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No shipments found.</td></tr>{{end}}</tbody></table></div>
+{{end}}

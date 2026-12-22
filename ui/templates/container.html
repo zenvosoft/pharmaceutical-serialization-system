@@ -1,0 +1,13 @@
+{{define "content"}}{{$c := .D}}
+<div class="page-head"><h1>{{if eq $c.Level "case"}}Case{{else}}Pallet{{end}} {{badge $c.StatusKind $c.StatusText}}</h1><div class="actions"><button type="button" class="ghost" data-print>Print label</button></div></div>
+<section class="card"><div class="label"><img src="/containers/{{$c.ID}}/code.svg" alt="Data Matrix code with the number of this unit" width="170" height="170"><div><p><strong class="serial total">(00) {{$c.SSCC}}</strong></p>
+{{if eq $c.Level "case"}}<p>{{$c.Product.Label}}</p><p>GTIN of the packs: {{$c.Product.GTIN}}</p><p>LOT: <a href="/batches/{{$c.BatchID}}">{{$c.Batch.Lot}}</a>, EXP: {{date $c.Batch.Expiry}}</p><p>Packs: <strong>{{$c.Packs}}</strong>{{if $c.Partial}} {{badge "warn" "partial"}} full case: {{$c.Product.PerCase}}{{end}}</p>{{else}}<p>Cases: <strong>{{$c.Cases}}</strong>, packs: <strong>{{$c.Packs}}</strong></p>{{end}}</div></div></section>
+<p>Packed by {{$c.By}} on {{datetime $c.CreatedAt}}.{{if $c.Pallet.ID}} On pallet <a class="serial" href="/containers/{{$c.Pallet.ID}}">{{$c.Pallet.SSCC}}</a>.{{end}}{{if $c.Shipment.ID}} Shipment <a href="/shipments/{{$c.Shipment.ID}}">{{$c.Shipment.Reference}}</a> to {{$c.Partner.Name}}.{{end}}{{if $c.Unpacked}} Unpacked: {{$c.Unpacked}}{{end}}</p>
+<div class="no-print">
+{{if eq $c.Level "case"}}<h2>Packs in the case</h2><div class="table-wrap"><table><thead><tr><th>Serial number</th><th>State</th></tr></thead><tbody>{{range $c.Content}}<tr><td><a class="serial" href="/packs/{{.ID}}">{{.Serial}}</a></td><td>{{badge .StatusKind .StatusText}}</td></tr>{{else}}<tr><td colspan="2" class="empty">The case is empty.</td></tr>{{end}}</tbody></table></div>
+{{else}}<h2>Cases on the pallet</h2>{{template "unittable" $c.Inside}}{{end}}</div>
+{{if and (eq $c.StatusText "In stock") (can $ "operator")}}<section class="card no-print"><h2>Take out</h2>
+{{if eq $c.Level "case"}}<form class="inline" method="post" action="/containers/{{$c.ID}}/remove">{{csrf $}}<div class="field grow"><label for="tc">Code of the pack</label><input id="tc" name="code" required maxlength="200" autocomplete="off"></div><div class="field grow"><label for="tr">Reason</label><input id="tr" name="reason" required maxlength="300"></div><button type="submit">Take pack out</button></form>{{end}}
+<form class="inline second" method="post" action="/containers/{{$c.ID}}/unpack" data-confirm="Take everything out? The number is not used again.">{{csrf $}}<div class="field grow"><label for="ur">Reason to unpack everything</label><input id="ur" name="reason" required maxlength="300"></div><button class="danger" type="submit">Unpack</button></form></section>{{end}}
+{{template "history" $c.History}}
+{{end}}

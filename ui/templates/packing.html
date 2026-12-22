@@ -1,0 +1,8 @@
+{{define "content"}}
+<section class="card form-card"><h1>Pack a case or pallet</h1>
+<form method="post" action="/containers/new">{{csrf $}}{{formerror .D.F}}
+{{choose .D.F "level" "What do you pack?" .D.Kinds "required"}}
+{{textarea .D.F "codes" "Scan everything that goes in, one code per line" "required" "autofocus"}}
+<p class="hint">A case holds packs of one batch. A pallet can hold cases of several batches. The new unit gets the next number (SSCC) of the site.</p>
+<div class="actions"><button type="submit">Pack</button><a class="button ghost" href="/containers">Cancel</a></div></form></section>
+{{end}}

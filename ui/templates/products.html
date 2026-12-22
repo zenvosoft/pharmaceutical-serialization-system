@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Products</h1><div class="actions">{{if can $ "supervisor"}}<a class="button" href="/products/new">Add product</a>{{end}}</div></div>
+<form class="filters" method="get" action="/products">{{input .D.F "q" "Name, GTIN or market" "search"}}{{checkbox .D.F "all" "Also those not in use"}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>GTIN</th><th>Product</th><th>Market</th><th>National number</th><th class="num">Packs per case</th><th class="num">Cases per pallet</th><th>State</th><th></th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/batches?q={{.GTIN}}">{{.GTIN}}</a></td><td>{{.Label}}</td><td>{{.Market}}</td><td>{{if .National}}({{.NationalAI}}) {{.National}}{{end}}</td><td class="num">{{.PerCase}}</td><td class="num">{{.PerPallet}}</td><td>{{if .Active}}{{badge "good" "In use"}}{{else}}{{badge "muted" "Not in use"}}{{end}}</td><td>{{if can $ "supervisor"}}<a href="/products/{{.ID}}/edit">Edit</a>{{end}}</td></tr>
+{{else}}<tr><td colspan="8" class="empty">No products found.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

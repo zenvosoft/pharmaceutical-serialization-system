@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Check a pack</h1>
+{{with .D.Result}}<div class="result {{if .OK}}yes{{else}}no{{end}}" role="status"><strong>{{if .OK}}Code is active{{else}}Do not use this pack{{end}}</strong>{{.Message}}
+{{if .Pack.ID}}<br>{{.Pack.Product.Label}}, lot {{.Pack.Batch.Lot}}, expiry {{date .Pack.Batch.Expiry}}, serial number <a class="serial" href="/packs/{{.Pack.ID}}">{{.Pack.Serial}}</a>{{end}}</div>{{end}}
+<section class="card form-card"><form method="post" action="/verify">{{csrf $}}{{formerror .D.F}}
+<div class="scan-field">{{input .D.F "code" "Scan the code, or type it with brackets" "text" "required" "autofocus" "autocomplete=off" "maxlength=200"}}</div>
+<button type="submit">Check</button></form>
+<p class="hint">Typed form: (01)04006381333931(17)281231(10)LOT1(21)SERIAL. The check compares the code with the records of this site only. An active code alone does not prove that a pack is genuine: a copied code looks the same.</p></section>
+{{end}}

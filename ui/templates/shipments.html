@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Shipments</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/shipments/new">Start a shipment</a>{{end}}</div></div>
+<form class="filters" method="get" action="/shipments">{{input .D.F "q" "Delivery note or partner" "search"}}{{choose .D.F "status" "State" .D.States}}<button type="submit">Show</button><a class="button ghost" href="/shipments">Clear</a></form>
+{{template "shipmenttable" .D.Rows}}
+{{pager .D.Pager}}
+{{end}}

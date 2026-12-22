@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Batches</h1><div class="actions">{{if can $ "supervisor"}}<a class="button" href="/batches/new">Add batch</a>{{end}}</div></div>
+<form class="filters" method="get" action="/batches">{{input .D.F "q" "Lot, product or GTIN" "search"}}{{choose .D.F "status" "State" .D.States}}<button type="submit">Show</button><a class="button ghost" href="/batches">Clear</a></form>
+{{template "batchtable" .D.Rows}}
+{{pager .D.Pager}}
+{{end}}

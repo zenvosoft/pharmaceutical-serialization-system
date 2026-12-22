@@ -1,0 +1,10 @@
+{{define "content"}}{{$b := .D.Batch}}
+<section class="card"><h1>Results of the line, batch {{$b.Lot}}</h1>
+<p>{{$b.Product.Label}}. Codes not accounted for: {{$b.Counts.Open}}.</p>
+<form method="post" action="/batches/{{$b.ID}}/scans" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}
+{{choose .D.F "kind" "These packs are" .D.Kinds "required"}}
+{{input .D.F "file" "Text file of the camera, one code per line" "file" "accept=.txt,.csv,text/plain,text/csv"}}
+{{textarea .D.F "codes" "Or scan or paste the codes here, one per line"}}
+<p class="hint">Each line is a whole code, as the camera sends it or with brackets. If one line is wrong, nothing is recorded.</p>
+<div class="actions"><button type="submit">Record</button><a class="button ghost" href="/batches/{{$b.ID}}">Cancel</a></div></form></section>
+{{end}}

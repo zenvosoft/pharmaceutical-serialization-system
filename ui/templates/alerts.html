@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Alerts</h1></div>
+<p class="hint">Scans that should not happen. A code that nobody issued, or one that appears twice, can be a print fault or a falsified pack. Put the pack aside until the cause is known. The law of the market says when the authority must be informed.</p>
+<form class="filters" method="get" action="/alerts">{{checkbox .D.F "all" "Also closed alerts"}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Kind</th><th>Code</th><th>Detail</th><th>Scanned by</th><th>Finding</th></tr></thead><tbody>{{range .D.Rows}}<tr><td>{{datetime .At}}</td><td>{{badge (or (and .ClosedBy "muted") "bad") .Kind}}</td><td class="break serial">{{.Data}}</td><td>{{.Detail}}</td><td>{{.By}}</td><td>{{if .ClosedBy}}{{.Finding}} ({{.ClosedBy}}){{else if can $ "supervisor"}}<form class="inline" method="post" action="/alerts/{{.ID}}/close">{{csrf $}}<div class="field"><label for="f{{.ID}}">What was found</label><input id="f{{.ID}}" name="finding" required maxlength="300"></div><button class="small" type="submit">Close</button></form>{{else}}open{{end}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No alerts.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

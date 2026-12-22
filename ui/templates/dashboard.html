@@ -1,0 +1,18 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>{{$d.Settings.Site}}</h1><div class="actions"><a class="button" href="/verify">Check a pack</a>{{if can $ "operator"}}<a class="button ghost" href="/scan">Scan packs</a>{{end}}</div></div>
+<div id="live" data-refresh="30">
+<div class="stats">
+<div class="stat"><strong>{{$d.Today}}</strong><span>good packs today</span></div>
+<div class="stat"><strong>{{index $d.Counts "active"}}</strong><span>packs in stock</span></div>
+<div class="stat"><strong>{{index $d.Counts "shipped"}}</strong><span>packs shipped</span></div>
+<div class="stat"><strong>{{$d.Counts.Open}}</strong><span>codes not yet used</span></div>
+<div class="stat"><strong>{{len $d.Alerts}}</strong><span><a href="/alerts">open alerts</a></span></div></div>
+{{if or (not $d.Settings.GLN) (not $d.Settings.Prefix)}}<p class="flash warn-note">The location number or the company prefix is missing under Settings. Cases, pallets and event files need them.</p>{{end}}
+{{if index $d.Counts "returned"}}<p class="flash warn-note">Returned packs waiting for a decision: {{index $d.Counts "returned"}}. <a href="/packs?state=returned">See the packs</a></p>{{end}}
+{{range $d.Expired}}<p class="flash warn-note">Batch <a href="/batches/{{.ID}}">{{.Lot}}</a> has expired. Packs in stock: {{index .Counts "active"}}.</p>{{end}}
+<h2>Batches in work or blocked</h2>
+{{template "batchtable" $d.Batches}}
+<h2>Shipments being picked</h2>
+{{template "shipmenttable" $d.Picking}}
+</div>
+{{end}}
